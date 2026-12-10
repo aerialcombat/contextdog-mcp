@@ -3,8 +3,12 @@
   "name": "com.contextdog/search",
   "title": "contextdog",
   "description": "Search engine for MCP tools that work: every hosted MCP server checked hourly, ranked by uptime.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://contextdog.com",
+  "repository": {
+    "url": "https://github.com/aerialcombat/contextdog-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
