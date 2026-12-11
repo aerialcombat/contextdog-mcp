@@ -1,5 +1,7 @@
 # contextdog
 
+[![contextdog status](https://contextdog.com/badge/com.contextdog/search.svg)](https://contextdog.com/s/com.contextdog/search)
+
 **Search engine for MCP tools that work.** [contextdog](https://contextdog.com) checks every hosted MCP server
 in the [official MCP Registry](https://registry.modelcontextprotocol.io) each hour, records which ones answer
 and which tools they list, and ranks search results by match and by 30-day reliability.
@@ -101,3 +103,13 @@ Questions, bugs or a server listed wrong: [open an issue](https://github.com/aer
 
 This repository holds the docs and the registry entry ([`server.json`](server.json)); the service runs at
 contextdog.com.
+
+## Is your MCP server working?
+
+Paste a hosted endpoint into [contextdog.com/check](https://contextdog.com/check) for a free health report:
+handshake, latency, sign-in, and spec issues in tool names, descriptions and schemas. Listed servers get a
+README badge with their live status and 30-day uptime:
+
+```markdown
+[![contextdog status](https://contextdog.com/badge/<registry name>.svg)](https://contextdog.com/s/<registry name>)
+```
