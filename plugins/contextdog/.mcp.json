@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "contextdog": {
+      "type": "http",
+      "url": "https://contextdog.com/mcp"
+    }
+  }
+}

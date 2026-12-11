@@ -1,0 +1,27 @@
+{
+  "name": "contextdog",
+  "displayName": "contextdog",
+  "version": "1.0.0",
+  "description": "Find working MCP servers for a task, ranked by 30-day uptime, with the command to add each one.",
+  "author": {
+    "name": "contextdog",
+    "url": "https://contextdog.com"
+  },
+  "homepage": "https://contextdog.com",
+  "repository": "https://github.com/aerialcombat/contextdog-mcp",
+  "keywords": [
+    "mcp",
+    "search",
+    "tools",
+    "registry"
+  ],
+  "network": {
+    "hosts": [
+      "contextdog.com"
+    ]
+  },
+  "documentationUrl": "https://contextdog.com/api",
+  "supportUrl": "https://github.com/aerialcombat/contextdog-mcp/issues",
+  "privacyPolicyUrl": "https://contextdog.com/privacy",
+  "termsOfServiceUrl": "https://contextdog.com/terms"
+}

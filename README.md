@@ -20,7 +20,17 @@ their tools and the config to add them.
 [![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_contextdog-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=contextdog&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcontextdog.com%2Fmcp%22%7D)
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=contextdog&config=eyJ1cmwiOiJodHRwczovL2NvbnRleHRkb2cuY29tL21jcCJ9)
 
-**Claude Code**
+**Claude Code plugin** (the server plus a `find-mcp-tool` skill that tells Claude when and how to search).
+In a session:
+
+```text
+/plugin install contextdog --marketplace aerialcombat/contextdog-mcp
+```
+
+On Claude Code before 2.1.275, add the marketplace first:
+`/plugin marketplace add aerialcombat/contextdog-mcp`, then `/plugin install contextdog@contextdog`.
+
+**Claude Code** (the server only)
 
 ```sh
 claude mcp add --transport http contextdog https://contextdog.com/mcp
@@ -32,7 +42,13 @@ claude mcp add --transport http contextdog https://contextdog.com/mcp
 codex mcp add contextdog --url https://contextdog.com/mcp
 ```
 
-**Gemini CLI**
+**Gemini CLI extension** (the server plus a short context file on when to search)
+
+```sh
+gemini extensions install https://github.com/aerialcombat/contextdog-mcp
+```
+
+**Gemini CLI** (the server only)
 
 ```sh
 gemini mcp add --transport http contextdog https://contextdog.com/mcp
@@ -101,7 +117,9 @@ words, no IP address) for 30 days. Full policy: [contextdog.com/privacy](https:/
 
 Questions, bugs or a server listed wrong: [open an issue](https://github.com/aerialcombat/contextdog-mcp/issues).
 
-This repository holds the docs and the registry entry ([`server.json`](server.json)); the service runs at
+This repository holds the docs, the registry entry ([`server.json`](server.json)), the Claude Code plugin
+([`plugins/contextdog`](plugins/contextdog)), the Gemini CLI extension
+([`gemini-extension.json`](gemini-extension.json)) and the CI check ([`check`](check)); the service runs at
 contextdog.com.
 
 ## Is your MCP server working?
@@ -113,3 +131,31 @@ README badge with their live status and 30-day uptime:
 ```markdown
 [![contextdog status](https://contextdog.com/badge/<registry name>.svg)](https://contextdog.com/s/<registry name>)
 ```
+
+## Check your server in CI
+
+The `check` action runs the same health check from a GitHub workflow. It prints each finding, adds an
+annotation for each warning and failure, and fails the job when the verdict is `fail`.
+
+```yaml
+name: MCP health
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aerialcombat/contextdog-mcp/check@main
+        with:
+          url: https://example.com/mcp
+          # sse: true        # the endpoint uses the older SSE transport
+          # fail-on: warn    # also fail on warnings
+```
+
+Inputs: `url` (required), `sse` (`true` or `false`, default `false`), `fail-on` (`fail` or `warn`, default
+`fail`). Outputs: `verdict` (`pass`, `warn` or `fail`) and `state` (for example `working` or `down`). It needs
+only `curl` and `jq`, which GitHub's runners have. The check service allows a few checks a minute per IP and
+caches each result for 5 minutes, so run it after a deploy or on a schedule, not in a tight loop.

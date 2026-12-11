@@ -1,0 +1,38 @@
+name: contextdog MCP health check
+description: Check a hosted MCP server with contextdog (handshake, latency, sign-in, spec issues) and fail the job on problems.
+author: contextdog
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  url:
+    description: Hosted MCP endpoint to check, e.g. https://example.com/mcp
+    required: true
+  sse:
+    description: Set to true if the endpoint uses the SSE transport instead of streamable HTTP.
+    required: false
+    default: "false"
+  fail-on:
+    description: "Fail the job at this verdict or worse: fail (default) or warn."
+    required: false
+    default: fail
+
+outputs:
+  verdict:
+    description: "contextdog's verdict: pass, warn or fail."
+    value: ${{ steps.check.outputs.verdict }}
+  state:
+    description: "Server state, e.g. working, auth or down."
+    value: ${{ steps.check.outputs.state }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        CHECK_URL: ${{ inputs.url }}
+        CHECK_SSE: ${{ inputs.sse }}
+        CHECK_FAIL_ON: ${{ inputs.fail-on }}
+      run: '"$GITHUB_ACTION_PATH/check.sh"'

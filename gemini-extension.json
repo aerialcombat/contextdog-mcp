@@ -1,0 +1,12 @@
+{
+  "name": "contextdog",
+  "version": "1.0.0",
+  "description": "Find working MCP servers for a task, ranked by 30-day uptime, with the command to add each one.",
+  "mcpServers": {
+    "contextdog": {
+      "type": "http",
+      "url": "https://contextdog.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

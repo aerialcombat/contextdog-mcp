@@ -1,0 +1,15 @@
+{
+  "name": "contextdog",
+  "description": "contextdog: search engine for MCP tools that work",
+  "owner": {
+    "name": "contextdog",
+    "url": "https://contextdog.com"
+  },
+  "plugins": [
+    {
+      "name": "contextdog",
+      "source": "./plugins/contextdog",
+      "description": "Find working MCP servers for a task, ranked by 30-day uptime, with the command to add each one."
+    }
+  ]
+}
