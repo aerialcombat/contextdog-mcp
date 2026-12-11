@@ -74,6 +74,8 @@ if [ "$in_actions" = "true" ]; then
       echo "| Level | Finding | Detail |"
       echo "| --- | --- | --- |"
       jq -r '.findings // [] | .[] | "| \(.level) | \(.title | gsub("\\|"; "\\|")) | \((.detail // "") | gsub("\\|"; "\\|") | gsub("\n"; " ")) |"' "$body"
+      # Listed in the official MCP Registry: offer the live status badge for the README.
+      jq -r '.listed // [] | .[0] // empty | "\n**Live status badge** for your README (checked hourly by contextdog):\n\n```markdown\n\(.badge_markdown)\n```"' "$body"
     } >> "$GITHUB_STEP_SUMMARY"
   fi
 fi
