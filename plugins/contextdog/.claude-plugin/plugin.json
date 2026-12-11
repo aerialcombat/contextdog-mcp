@@ -23,5 +23,6 @@
   "documentationUrl": "https://contextdog.com/api",
   "supportUrl": "https://github.com/aerialcombat/contextdog-mcp/issues",
   "privacyPolicyUrl": "https://contextdog.com/privacy",
-  "termsOfServiceUrl": "https://contextdog.com/terms"
+  "termsOfServiceUrl": "https://contextdog.com/terms",
+  "license": "MIT"
 }

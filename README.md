@@ -159,3 +159,7 @@ Inputs: `url` (required), `sse` (`true` or `false`, default `false`), `fail-on` 
 `fail`). Outputs: `verdict` (`pass`, `warn` or `fail`) and `state` (for example `working` or `down`). It needs
 only `curl` and `jq`, which GitHub's runners have. The check service allows a few checks a minute per IP and
 caches each result for 5 minutes, so run it after a deploy or on a schedule, not in a tight loop.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
