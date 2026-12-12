@@ -29,6 +29,8 @@ In a session:
 
 On Claude Code before 2.1.275, add the marketplace first:
 `/plugin marketplace add aerialcombat/contextdog-mcp`, then `/plugin install contextdog@contextdog`.
+The same marketplace is also hosted as one file:
+`/plugin marketplace add https://contextdog.com/.claude-plugin/marketplace.json`.
 
 **Claude Code** (the server only)
 
